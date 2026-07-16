@@ -9,6 +9,7 @@ interface HourForecast {
 interface WeatherCardProps {
   currentTemp: number;
   currentCode: number;
+  windSpeed: number;
   hours: HourForecast[];
   sunrise: string;
   sunset: string;
@@ -40,7 +41,8 @@ function getIconType(code: number): IconType {
 }
 
 const SunIcon = () => (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5" strokeLinecap="round">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5" strokeLinecap="round"
+    style={{ animation: 'icon-spin 12s linear infinite', transformOrigin: 'center' }}>
     <circle cx="12" cy="12" r="4" />
     <line x1="12" y1="2" x2="12" y2="4" />
     <line x1="12" y1="20" x2="12" y2="22" />
@@ -55,28 +57,29 @@ const SunIcon = () => (
 
 const CloudIcon = () => (
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5" strokeLinecap="round">
-    <path d="M18 10h-1.26A8 8 0 1 0 9 20h9a5 5 0 0 0 0-10z" />
+    <path d="M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25" />
   </svg>
 );
 
 const RainIcon = () => (
   <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5" strokeLinecap="round">
     <path d="M20 16.58A5 5 0 0 0 18 7h-1.26A8 8 0 1 0 4 15.25" />
-    <line x1="8" y1="19" x2="8" y2="21" />
-    <line x1="12" y1="17" x2="12" y2="19" />
-    <line x1="16" y1="19" x2="16" y2="21" />
+    <line x1="8" y1="19" x2="8" y2="21" style={{ animation: 'drop-fall 1s ease-in infinite' }} />
+    <line x1="12" y1="17" x2="12" y2="19" style={{ animation: 'drop-fall 1s ease-in infinite 0.25s' }} />
+    <line x1="16" y1="19" x2="16" y2="21" style={{ animation: 'drop-fall 1s ease-in infinite 0.5s' }} />
   </svg>
 );
 
 const SnowIcon = () => (
-  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5" strokeLinecap="round">
+  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5" strokeLinecap="round"
+    style={{ animation: 'icon-float 5s ease-in-out infinite' }}>
     <path d="M20 17.58A5 5 0 0 0 18 8h-1.26A8 8 0 1 0 4 16.25" />
-    <line x1="8" y1="16" x2="8" y2="20" />
-    <line x1="8" y1="20" x2="6" y2="18" />
-    <line x1="8" y1="20" x2="10" y2="18" />
-    <line x1="16" y1="16" x2="16" y2="20" />
-    <line x1="16" y1="20" x2="14" y2="18" />
-    <line x1="16" y1="20" x2="18" y2="18" />
+    <line x1="8" y1="16" x2="8" y2="20" style={{ animation: 'snow-sparkle 2s ease-in-out infinite' }} />
+    <line x1="8" y1="20" x2="6" y2="18" style={{ animation: 'snow-sparkle 2s ease-in-out infinite 0.3s' }} />
+    <line x1="8" y1="20" x2="10" y2="18" style={{ animation: 'snow-sparkle 2s ease-in-out infinite 0.6s' }} />
+    <line x1="16" y1="16" x2="16" y2="20" style={{ animation: 'snow-sparkle 2s ease-in-out infinite 0.9s' }} />
+    <line x1="16" y1="20" x2="14" y2="18" style={{ animation: 'snow-sparkle 2s ease-in-out infinite 1.2s' }} />
+    <line x1="16" y1="20" x2="18" y2="18" style={{ animation: 'snow-sparkle 2s ease-in-out infinite 1.5s' }} />
   </svg>
 );
 
@@ -121,9 +124,18 @@ const rainDrops = Array.from({ length: 60 }, (_, i) => ({
   duration: `${(0.6 + ((i * 11) % 40) / 100).toFixed(2)}s`,
 }));
 
+const WindIcon = () => (
+  <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="white" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round">
+    <path d="M17.7 7.7a2.5 2.5 0 1 1 1.8 4.3H2" />
+    <path d="M9.6 4.6A2 2 0 1 1 11 8H2" />
+    <path d="M12.6 19.4A2 2 0 1 0 14 16H2" />
+  </svg>
+);
+
 export default function WeatherCard({
   currentTemp,
   currentCode,
+  windSpeed,
   hours,
   sunrise,
   sunset,
@@ -193,6 +205,10 @@ export default function WeatherCard({
           <div className="flex items-center gap-1.5 opacity-80">
             <SunriseIcon />
             <span className="text-xs font-semibold">{formatTime(sunrise)}</span>
+          </div>
+          <div className="flex items-center gap-1.5 opacity-80">
+            <WindIcon />
+            <span className="text-xs font-semibold">{windSpeed} km/h</span>
           </div>
           <div className="flex items-center gap-1.5 opacity-80">
             <span className="text-xs font-semibold">{formatTime(sunset)}</span>

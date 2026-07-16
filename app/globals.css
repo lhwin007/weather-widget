@@ -4,6 +4,43 @@ body {
   background: #18181B;
 }
 
+@keyframes icon-spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+@keyframes icon-float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes drop-fall {
+  0% { transform: translateY(0); opacity: 0; }
+  20% { opacity: 1; }
+  80% { opacity: 1; }
+  100% { transform: translateY(3px); opacity: 0; }
+}
+
+@keyframes snow-sparkle {
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.15; }
+}
+
+@keyframes wind-drift {
+  0%, 100% { transform: translateX(0px); opacity: 0.8; }
+  50% { transform: translateX(3px); opacity: 1; }
+}
+
+@keyframes icon-rise {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-3px); }
+}
+
+@keyframes icon-sink {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(3px); }
+}
+
 @keyframes rain-fall {
   0% {
     transform: translateY(-20px);
