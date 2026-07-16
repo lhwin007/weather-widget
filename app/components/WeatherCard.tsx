@@ -121,7 +121,7 @@ const rainDrops = Array.from({ length: 60 }, (_, i) => ({
   top: `${(i * 17 + 5) % 30}px`,
   height: `${10 + (i * 7) % 8}px`,
   delay: `${((i * 7 + 3) % 20) / 10}s`,
-  duration: `${(0.6 + ((i * 11) % 40) / 100).toFixed(2)}s`,
+  duration: `${(1.8 + ((i * 11) % 80) / 100).toFixed(2)}s`,
 }));
 
 const WindIcon = () => (
